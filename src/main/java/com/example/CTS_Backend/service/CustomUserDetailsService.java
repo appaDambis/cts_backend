@@ -29,5 +29,6 @@ public class CustomUserDetailsService
                 .password(user.getPassword())
                 .roles(user.getRole())
                 .build();
+
     }
 }
