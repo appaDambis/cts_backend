@@ -23,7 +23,10 @@ public class Ticket {
     @Column(length = 5000)
     private String description;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TicketStatus status;
+
     private String category;
 
     private LocalDateTime createdAt;
@@ -32,6 +35,10 @@ public class Ticket {
     @ManyToOne
     @JoinColumn(name = "created_by")
     private User createdBy;
+
+    @ManyToOne
+    @JoinColumn(name = "assigned_to")
+    private User assignedTo;
 
 
 }

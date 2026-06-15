@@ -12,9 +12,9 @@ import java.util.Date;
 
 @Service
 public class JwtService {
-    private static final String SECRET = "heydambis";
+    private static final String SECRET = "mothmothegaarkelegammatmadhichal";
 
-    public String generateToken(String email){
+    public String generateToken(String email) {
         return Jwts.builder().
                 subject(email).
                 issuedAt(new Date()).
@@ -24,16 +24,17 @@ public class JwtService {
 
     }
 
-    public String extractUsername(String token){
+    public String extractUsername(String token) {
 
         return Jwts.parser().
-                verifyWith(Keys.hmacShaKeyFor(token.getBytes(StandardCharsets.UTF_8))).
+                verifyWith(Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8))).
                 build().
                 parseSignedClaims(token).
                 getPayload().
                 getSubject();
     }
-    public boolean isTokenValid(String token, String email){
+
+    public boolean isTokenValid(String token, String email) {
         return extractUsername(token).equals(email);
     }
 }

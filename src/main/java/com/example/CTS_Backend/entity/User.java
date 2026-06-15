@@ -13,12 +13,16 @@ import lombok.*;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  Long id;
-    private  String name;
+    private Long id;
+    private String name;
 
     @Column(unique = true)
-    private  String email;
-    private  String password;
-    private  String role;
+    private String email;
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
+
 
 }
