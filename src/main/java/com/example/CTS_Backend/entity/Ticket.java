@@ -23,9 +23,8 @@ public class Ticket {
     @Column(length = 5000)
     private String description;
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private TicketStatus status;
+    private String status;
 
     private String category;
 

@@ -1,6 +1,7 @@
 package com.example.CTS_Backend.service;
 
 import com.example.CTS_Backend.entity.Ticket;
+import com.example.CTS_Backend.entity.TicketStatus;
 import com.example.CTS_Backend.entity.User;
 import com.example.CTS_Backend.repository.TicketRepository;
 import com.example.CTS_Backend.repository.UserRepository;
@@ -22,7 +23,7 @@ public class TicketService {
     private UserRepository userRepository;
 
     public Ticket createTicket(Ticket ticket) {
-        ticket.setStatus("Open");
+        ticket.setStatus("OPEN");
         ticket.setCreatedAt(LocalDateTime.now());
         ticket.setUpdatedAt(LocalDateTime.now());
 
@@ -36,6 +37,12 @@ public class TicketService {
 
     public Ticket getTicket(Long id) {
         return ticketRepository.findById(id).orElseThrow(() -> new RuntimeException(("Ticker not found")));
+    }
+
+    public List<Ticket> getMyTicket(String email) {
+        System.out.println("Email received: " + email);
+        User user = userRepository.findByEmail(email).orElseThrow();
+        return ticketRepository.findByCreatedBy(user);
     }
 
     public List<Ticket> getAllTickets() {

@@ -3,6 +3,7 @@ package com.example.CTS_Backend.service;
 import com.example.CTS_Backend.dto.AuthResponse;
 import com.example.CTS_Backend.dto.LoginRequest;
 import com.example.CTS_Backend.dto.RegisterRequest;
+import com.example.CTS_Backend.entity.Role;
 import com.example.CTS_Backend.entity.User;
 import com.example.CTS_Backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
